@@ -18,11 +18,14 @@ from src.agent.llama_server import LlamaServer
 from src.reflection.instructions import reflection_prompt
 
 
-CONDITIONS = ("A", "B", "S1", "S2", "S3", "S4", "S5")
+R01 = os.getenv("P3_EXPERIMENT") == "r01"
+CONDITIONS = ("A", "B", "S1v2") if R01 else ("A", "B", "S1", "S2", "S3", "S4", "S5")
 SUPPLEMENTARY = os.getenv("P3_EXPERIMENT") == "supplementary-4053"
 SEEDS = (4053,) if SUPPLEMENTARY else (4051, 4052)
 TASK_COUNT = 20 if SUPPLEMENTARY else 10
 PROTOCOL_PATH = ROOT / ("experiments/supplementary_4053/protocol.json" if SUPPLEMENTARY else "configs/seven_arm.json")
+if R01:
+    PROTOCOL_PATH = ROOT / "configs/r01.json"
 REGISTRY_PATH = ROOT / ("experiments/supplementary_4053/registry.json" if SUPPLEMENTARY else "configs/task_registry.json")
 COST_KEYS = ("model_calls", "input_tokens", "output_tokens", "inference_seconds", "env_actions")
 AUDIT_FIELDS = {
@@ -45,7 +48,7 @@ def read_frozen(path, expected):
 def load_inputs():
     protocol = json.loads(PROTOCOL_PATH.read_bytes())
     if tuple(protocol["conditions"]) != CONDITIONS or tuple(protocol["seeds"]) != SEEDS:
-        raise ValueError(f"Expected all seven conditions and frozen seeds {SEEDS}")
+        raise ValueError(f"Expected the frozen conditions and frozen seeds {SEEDS}")
     config = json.loads(read_frozen(ROOT / "configs/baseline.json", protocol["baseline_sha256"]))
     registry = json.loads(read_frozen(REGISTRY_PATH, protocol["registry_sha256"]))
     if (version("alfworld"), version("textworld")) != (config["alfworld"]["version"], config["alfworld"]["textworld"]):
@@ -84,8 +87,8 @@ def load_inputs():
 def make_schedule(tasks, seeds, conditions=CONDITIONS, task_offset=0):
     if not seeds or list(seeds) != [seed for seed in SEEDS if seed in seeds]:
         raise ValueError(f"Seeds must be a nonempty ordered subset of {SEEDS}")
-    if SUPPLEMENTARY and tuple(conditions) != CONDITIONS:
-        raise ValueError("Supplementary batches require all seven conditions")
+    if (R01 or SUPPLEMENTARY) and tuple(conditions) != CONDITIONS:
+        raise ValueError("This campaign requires all frozen conditions")
     if tuple(conditions) != tuple(c for c in CONDITIONS if c in conditions) or not {'A', 'B'} <= set(conditions):
         raise ValueError("Conditions must be an ordered unique subset including A and B")
     schedule = []
@@ -259,6 +262,8 @@ def main():
     parser.add_argument("--seeds", type=int, nargs="+", choices=SEEDS)
     parser.add_argument("--server", default="http://127.0.0.1:8080")
     args = parser.parse_args()
+    if R01 and (args.smoke or (not args.check_only and (args.task_index is None or not os.getenv("JH_JOBID")))):
+        parser.error("R01 requires a scheduled school GPU shard")
     if SUPPLEMENTARY and args.smoke:
         parser.error("Supplementary first shard is the running check; no separate smoke")
     args.seeds = args.seeds or ([4051] if args.smoke else list(SEEDS))

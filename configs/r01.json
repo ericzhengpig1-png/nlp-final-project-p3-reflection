@@ -1,0 +1,21 @@
+{
+  "protocol": "r01-s1-observation-v2",
+  "hash_encoding": "UTF-8 text with LF newlines",
+  "baseline_sha256": "5edb6c26f616cec8a76586ced9a9b0681375101f86582de9bac619f1c251ef44",
+  "registry_sha256": "badfd3eaccf12cffaeb1d11769bd0f10e60b6c41789d24dd968c07f2d3667da2",
+  "seeds": [
+    4051,
+    4052
+  ],
+  "conditions": {
+    "A": null,
+    "B": {
+      "file": "prompts/reflection_candidates/b_original_instruction.txt",
+      "sha256": "056f6193227416b9ac188daf677b559e17dff5757af57236c968f4608f468723"
+    },
+    "S1v2": {
+      "file": "prompts/reflection_candidates/s1_observation_v2.txt",
+      "sha256": "fb21343a5064bbf6f728bbfbcbb195f4bb8ed6b020eb1b5f9ca9da003f6d4dcc"
+    }
+  }
+}

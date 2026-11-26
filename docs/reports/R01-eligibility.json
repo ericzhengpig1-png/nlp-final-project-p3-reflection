@@ -1,0 +1,363 @@
+{
+  "policy": "Frozen before v2 outcomes. Historical A first-attempt step and end events only, all four historical conditions match. Sources identified per object before its first move, from environment observations including successful take. Verify renewed first attempt against same events; disclose any mismatch.",
+  "pairs": [
+    {
+      "seed": 4051,
+      "index": 0,
+      "task_id": "json_2.1.1/valid_seen/pick_and_place_simple-Book-None-SideTable-329/trial_T20190908_050633_745514",
+      "target": "book",
+      "history_path": "logs/r01-historical/logs/priority-s1s4-20261123-s4051-t0/trace.jsonl",
+      "trace_sha256": "c7f9bc3db1865f2d72614a9fa20a649f5f7dbd9b7d1c4d4ef8445a72e3f71a0e",
+      "historical_first_status": "failed",
+      "attempt_end_line": 124,
+      "eligible": false,
+      "pre_move_sources": {}
+    },
+    {
+      "seed": 4051,
+      "index": 1,
+      "task_id": "json_2.1.1/valid_seen/pick_clean_then_place_in_recep-ButterKnife-None-CounterTop-8/trial_T20190909_105559_983897",
+      "target": "butterknife",
+      "history_path": "logs/r01-historical/logs/priority-s1s4-20261123-s4051-t1/trace.jsonl",
+      "trace_sha256": "d25ad38f9e7f661174859af2758e52007e953891d234a4448e1507dcdc2b0415",
+      "historical_first_status": "failed",
+      "attempt_end_line": 930,
+      "eligible": false,
+      "pre_move_sources": {}
+    },
+    {
+      "seed": 4051,
+      "index": 2,
+      "task_id": "json_2.1.1/valid_seen/look_at_obj_in_light-Pillow-None-DeskLamp-323/trial_T20190908_053153_077977",
+      "target": "pillow",
+      "history_path": "logs/r01-historical/logs/priority-s1s4-20261123-s4051-t2/trace.jsonl",
+      "trace_sha256": "98a5635618c58b2ef7d616eddc951e1578d72c31a4d55d6e34d4fd117945f05b",
+      "historical_first_status": "failed",
+      "attempt_end_line": 725,
+      "eligible": true,
+      "pre_move_sources": {
+        "pillow 2": {
+          "location": "bed 2",
+          "line": 709
+        },
+        "pillow 1": {
+          "location": "bed 2",
+          "line": 709
+        }
+      }
+    },
+    {
+      "seed": 4051,
+      "index": 3,
+      "task_id": "json_2.1.1/valid_seen/pick_and_place_simple-Knife-None-SideTable-3/trial_T20190918_184236_557252",
+      "target": "knife",
+      "history_path": "logs/r01-historical/logs/priority-s1s4-20261123-s4051-t3/trace.jsonl",
+      "trace_sha256": "f3b38409c3bf2e79371ad2f9898ebd061b39956774ec92641d7f752298e8c9f5",
+      "historical_first_status": "won",
+      "attempt_end_line": 56,
+      "eligible": false,
+      "pre_move_sources": {
+        "knife 4": {
+          "location": "countertop 1",
+          "line": 46
+        },
+        "knife 1": {
+          "location": "countertop 1",
+          "line": 46
+        }
+      }
+    },
+    {
+      "seed": 4051,
+      "index": 4,
+      "task_id": "json_2.1.1/valid_seen/pick_clean_then_place_in_recep-SoapBar-None-Toilet-428/trial_T20190907_041436_588106",
+      "target": "soapbar",
+      "history_path": "logs/r01-historical/logs/priority-s1s4-20261123-s4051-t4/trace.jsonl",
+      "trace_sha256": "d98e90ed96fc8d405bcc9d8f92d41631ef3c2c886cd5ca2786097f5ab9558913",
+      "historical_first_status": "failed",
+      "attempt_end_line": 274,
+      "eligible": true,
+      "pre_move_sources": {
+        "soapbar 3": {
+          "location": "countertop 1",
+          "line": 171
+        },
+        "soapbar 2": {
+          "location": "toilet 1",
+          "line": 225
+        },
+        "soapbar 1": {
+          "location": "toilet 1",
+          "line": 225
+        }
+      }
+    },
+    {
+      "seed": 4051,
+      "index": 5,
+      "task_id": "json_2.1.1/valid_seen/pick_cool_then_place_in_recep-Plate-None-Cabinet-7/trial_T20190907_231206_512424",
+      "target": "plate",
+      "history_path": "logs/r01-historical/logs/priority-s1s4-20261123-s4051-t5/trace.jsonl",
+      "trace_sha256": "bff3e8eb7b67d1c031000704ffb10c911f51a6d1eda33cd1586eb3244bce290b",
+      "historical_first_status": "failed",
+      "attempt_end_line": 384,
+      "eligible": true,
+      "pre_move_sources": {
+        "plate 3": {
+          "location": "diningtable 1",
+          "line": 302
+        }
+      }
+    },
+    {
+      "seed": 4051,
+      "index": 6,
+      "task_id": "json_2.1.1/valid_seen/pick_heat_then_place_in_recep-Mug-None-Cabinet-26/trial_T20190909_062333_424779",
+      "target": "mug",
+      "history_path": "logs/r01-historical/logs/priority-s1s4-20261123-s4051-t6/trace.jsonl",
+      "trace_sha256": "e8708e72181c922e87f3bfbafc321ed6cdf5f2edbcde28de2ac6d6cadb681f23",
+      "historical_first_status": "failed",
+      "attempt_end_line": 142,
+      "eligible": true,
+      "pre_move_sources": {
+        "mug 1": {
+          "location": "diningtable 1",
+          "line": 36
+        }
+      }
+    },
+    {
+      "seed": 4051,
+      "index": 7,
+      "task_id": "json_2.1.1/valid_seen/pick_two_obj_and_place-Spatula-None-Drawer-13/trial_T20190908_183331_203888",
+      "target": "spatula",
+      "history_path": "logs/r01-historical/logs/priority-s1s4-20261123-s4051-t7/trace.jsonl",
+      "trace_sha256": "cca3fdaf28d61f454dbf59c22202c9b63af50061938c906bd9ff6990f63a6ac5",
+      "historical_first_status": "failed",
+      "attempt_end_line": 94,
+      "eligible": false,
+      "pre_move_sources": {}
+    },
+    {
+      "seed": 4051,
+      "index": 8,
+      "task_id": "json_2.1.1/valid_seen/look_at_obj_in_light-CD-None-DeskLamp-314/trial_T20190907_114323_767231",
+      "target": "cd",
+      "history_path": "logs/r01-historical/logs/priority-s1s4-20261123-s4051-t8/trace.jsonl",
+      "trace_sha256": "8b2ce5e47c64a3a8910a7eae2fdc58985c0c3b51b3abcfaa4a9ca848890e1283",
+      "historical_first_status": "failed",
+      "attempt_end_line": 928,
+      "eligible": true,
+      "pre_move_sources": {
+        "cd 3": {
+          "location": "drawer 5",
+          "line": 861
+        },
+        "cd 2": {
+          "location": "drawer 5",
+          "line": 861
+        },
+        "cd 1": {
+          "location": "garbagecan 1",
+          "line": 915
+        }
+      }
+    },
+    {
+      "seed": 4051,
+      "index": 9,
+      "task_id": "json_2.1.1/valid_seen/pick_and_place_simple-Candle-None-Toilet-429/trial_T20190908_052232_887934",
+      "target": "candle",
+      "history_path": "logs/r01-historical/logs/priority-s1s4-20261123-s4051-t9/trace.jsonl",
+      "trace_sha256": "d2fae4e0834dda4aa13f4182353a6c8fed41cd12922e6ed6c7180cc482512352",
+      "historical_first_status": "won",
+      "attempt_end_line": 84,
+      "eligible": false,
+      "pre_move_sources": {
+        "candle 1": {
+          "location": "shelf 1",
+          "line": 68
+        }
+      }
+    },
+    {
+      "seed": 4052,
+      "index": 0,
+      "task_id": "json_2.1.1/valid_seen/pick_and_place_simple-Book-None-SideTable-329/trial_T20190908_050633_745514",
+      "target": "book",
+      "history_path": "logs/r01-historical/logs/priority-s1s4-20261123-s4052-t0/trace.jsonl",
+      "trace_sha256": "d4a5231c3694bebf24306b4676061d7a1b49c04d6eabd7d0072886b5ac6f856e",
+      "historical_first_status": "failed",
+      "attempt_end_line": 862,
+      "eligible": true,
+      "pre_move_sources": {
+        "book 3": {
+          "location": "diningtable 1",
+          "line": 786
+        }
+      }
+    },
+    {
+      "seed": 4052,
+      "index": 1,
+      "task_id": "json_2.1.1/valid_seen/pick_clean_then_place_in_recep-ButterKnife-None-CounterTop-8/trial_T20190909_105559_983897",
+      "target": "butterknife",
+      "history_path": "logs/r01-historical/logs/priority-s1s4-20261123-s4052-t1/trace.jsonl",
+      "trace_sha256": "608ab3a279532260ea2af506dafb4cf58102f60a559d4b4a649148bd602345d9",
+      "historical_first_status": "failed",
+      "attempt_end_line": 493,
+      "eligible": true,
+      "pre_move_sources": {
+        "butterknife 1": {
+          "location": "countertop 2",
+          "line": 408
+        },
+        "butterknife 2": {
+          "location": "countertop 3",
+          "line": 417
+        },
+        "butterknife 3": {
+          "location": "countertop 4",
+          "line": 426
+        }
+      }
+    },
+    {
+      "seed": 4052,
+      "index": 2,
+      "task_id": "json_2.1.1/valid_seen/look_at_obj_in_light-Pillow-None-DeskLamp-323/trial_T20190908_053153_077977",
+      "target": "pillow",
+      "history_path": "logs/r01-historical/logs/priority-s1s4-20261123-s4052-t2/trace.jsonl",
+      "trace_sha256": "0bdcdf6601dad17b59a01839f8e21a8843b244c33098501e36df6d9dbd48733b",
+      "historical_first_status": "failed",
+      "attempt_end_line": 402,
+      "eligible": false,
+      "pre_move_sources": {}
+    },
+    {
+      "seed": 4052,
+      "index": 3,
+      "task_id": "json_2.1.1/valid_seen/pick_and_place_simple-Knife-None-SideTable-3/trial_T20190918_184236_557252",
+      "target": "knife",
+      "history_path": "logs/r01-historical/logs/priority-s1s4-20261123-s4052-t3/trace.jsonl",
+      "trace_sha256": "0746e74f5f6d4c060cd67db55379fc70d4fb6e2d9f710740e581016d618c3a9a",
+      "historical_first_status": "won",
+      "attempt_end_line": 158,
+      "eligible": false,
+      "pre_move_sources": {
+        "knife 4": {
+          "location": "countertop 1",
+          "line": 142
+        },
+        "knife 1": {
+          "location": "countertop 1",
+          "line": 142
+        }
+      }
+    },
+    {
+      "seed": 4052,
+      "index": 4,
+      "task_id": "json_2.1.1/valid_seen/pick_clean_then_place_in_recep-SoapBar-None-Toilet-428/trial_T20190907_041436_588106",
+      "target": "soapbar",
+      "history_path": "logs/r01-historical/logs/priority-s1s4-20261123-s4052-t4/trace.jsonl",
+      "trace_sha256": "a3855c226723aafbbcbfd236c536cb5434bb1fc73a652b00b68026de70df1bd4",
+      "historical_first_status": "failed",
+      "attempt_end_line": 247,
+      "eligible": false,
+      "pre_move_sources": {}
+    },
+    {
+      "seed": 4052,
+      "index": 5,
+      "task_id": "json_2.1.1/valid_seen/pick_cool_then_place_in_recep-Plate-None-Cabinet-7/trial_T20190907_231206_512424",
+      "target": "plate",
+      "history_path": "logs/r01-historical/logs/priority-s1s4-20261123-s4052-t5/trace.jsonl",
+      "trace_sha256": "f60e2e7fbcbacb6ecdc665df08dedde00fe08b7f1ac2893b1f25358845fa1a7b",
+      "historical_first_status": "failed",
+      "attempt_end_line": 94,
+      "eligible": false,
+      "pre_move_sources": {}
+    },
+    {
+      "seed": 4052,
+      "index": 6,
+      "task_id": "json_2.1.1/valid_seen/pick_heat_then_place_in_recep-Mug-None-Cabinet-26/trial_T20190909_062333_424779",
+      "target": "mug",
+      "history_path": "logs/r01-historical/logs/priority-s1s4-20261123-s4052-t6/trace.jsonl",
+      "trace_sha256": "c4ed45d041d604061d73f07c6cfa51e109f2c4c17efa5624448671ce6ddeef4b",
+      "historical_first_status": "won",
+      "attempt_end_line": 34,
+      "eligible": false,
+      "pre_move_sources": {
+        "mug 3": {
+          "location": "countertop 1",
+          "line": 12
+        },
+        "mug 2": {
+          "location": "countertop 1",
+          "line": 12
+        }
+      }
+    },
+    {
+      "seed": 4052,
+      "index": 7,
+      "task_id": "json_2.1.1/valid_seen/pick_two_obj_and_place-Spatula-None-Drawer-13/trial_T20190908_183331_203888",
+      "target": "spatula",
+      "history_path": "logs/r01-historical/logs/priority-s1s4-20261123-s4052-t7/trace.jsonl",
+      "trace_sha256": "25aec718138520ccd3d72bbb278f951ec74ba0881d2fe28f6e95df5da3ab8052",
+      "historical_first_status": "failed",
+      "attempt_end_line": 886,
+      "eligible": true,
+      "pre_move_sources": {
+        "spatula 1": {
+          "location": "countertop 1",
+          "line": 858
+        }
+      }
+    },
+    {
+      "seed": 4052,
+      "index": 8,
+      "task_id": "json_2.1.1/valid_seen/look_at_obj_in_light-CD-None-DeskLamp-314/trial_T20190907_114323_767231",
+      "target": "cd",
+      "history_path": "logs/r01-historical/logs/priority-s1s4-20261123-s4052-t8/trace.jsonl",
+      "trace_sha256": "8fa88d7d451cec3b42bbaae83d8a9c31d46a02e40fd2a67ab9da421aed9531f9",
+      "historical_first_status": "failed",
+      "attempt_end_line": 662,
+      "eligible": true,
+      "pre_move_sources": {
+        "cd 3": {
+          "location": "drawer 5",
+          "line": 589
+        },
+        "cd 2": {
+          "location": "drawer 5",
+          "line": 589
+        },
+        "cd 1": {
+          "location": "garbagecan 1",
+          "line": 634
+        }
+      }
+    },
+    {
+      "seed": 4052,
+      "index": 9,
+      "task_id": "json_2.1.1/valid_seen/pick_and_place_simple-Candle-None-Toilet-429/trial_T20190908_052232_887934",
+      "target": "candle",
+      "history_path": "logs/r01-historical/logs/priority-s1s4-20261123-s4052-t9/trace.jsonl",
+      "trace_sha256": "472fd2692686b61d2c0210efc40828c4e66384a6c2e2f528686b799aa3c93d5c",
+      "historical_first_status": "won",
+      "attempt_end_line": 44,
+      "eligible": false,
+      "pre_move_sources": {
+        "candle 1": {
+          "location": "shelf 1",
+          "line": 34
+        }
+      }
+    }
+  ]
+}

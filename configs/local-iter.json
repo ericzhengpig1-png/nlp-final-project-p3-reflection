@@ -1,5 +1,5 @@
 {
-  "protocol": "r03-short-retry-switch",
+  "protocol": "r04-near-plan",
   "hash_encoding": "UTF-8 text with LF newlines",
   "baseline_sha256": "5edb6c26f616cec8a76586ced9a9b0681375101f86582de9bac619f1c251ef44",
   "registry_sha256": "badfd3eaccf12cffaeb1d11769bd0f10e60b6c41789d24dd968c07f2d3667da2",
@@ -15,7 +15,8 @@
     },
     "SLocal": {
       "file": "prompts/reflection_candidates/s_local_short_retry_switch.txt",
-      "sha256": "7a0104f3d890060f84987040b2c1e35f6297fbc93a07503f754c74490a43ce05"
+      "sha256": "7a0104f3d890060f84987040b2c1e35f6297fbc93a07503f754c74490a43ce05",
+      "position": "before-plan"
     }
   }
 }

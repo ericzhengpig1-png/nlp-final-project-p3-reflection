@@ -56,6 +56,12 @@ def read_frozen(path, expected):
     return text
 
 
+def instruction_position(protocol, condition):
+    if LOCAL_ITER and condition == "SLocal":
+        return protocol["conditions"][condition].get("position", "prefix")
+    return "prefix"
+
+
 def load_inputs():
     protocol = json.loads(PROTOCOL_PATH.read_bytes())
     if tuple(protocol["conditions"]) != CONDITIONS or tuple(protocol["seeds"]) != SEEDS:
@@ -74,6 +80,7 @@ def load_inputs():
                 }
                 or not re.fullmatch(r"prompts/reflection_candidates/[a-z0-9_-]+\.txt", candidate["file"])
                 or not re.fullmatch(r"[0-9a-f]{64}", candidate["sha256"])
+                or instruction_position(protocol, "SLocal") not in ("prefix", "before-plan")
                 or candidate["sha256"] == protocol["conditions"]["B"]["sha256"]):
             raise ValueError("Local iteration protocol changed a frozen control or has an invalid candidate")
     config = json.loads(read_frozen(ROOT / "configs/baseline.json", protocol["baseline_sha256"]))
@@ -99,7 +106,8 @@ def load_inputs():
     if not original.startswith(instructions["B"] + " Here are two examples:"):
         raise ValueError("B instruction differs from the upstream prefix")
     for condition in CONDITIONS[2:]:
-        reflection_prompt(assets[1], "prefix check", [], instructions[condition])
+        reflection_prompt(assets[1], "prefix check", [], instructions[condition],
+                          position=instruction_position(protocol, condition))
     games = {}
     for task_id in tasks:
         game = (ROOT / "data/alfworld" / task_id / "game.tw-pddl").resolve()
@@ -255,9 +263,12 @@ def execute(run, server, seeds, inputs, smoke=False, task_index=None, conditions
                 cost = dict.fromkeys(COST_KEYS, 0)
                 condition = current["condition"]
                 record("unit_start")
+                position = instruction_position(protocol, condition)
+                placement = {"reflection_position": position} if position != "prefix" else {}
                 outcomes = run_task(games[current["task_id"]], condition, {**config, "seed": current["seed"]},
                                     assets, model, record, reset_hashes,
-                                    reflection_instruction=instructions[condition] if condition.startswith("S") else None)
+                                    reflection_instruction=instructions[condition] if condition.startswith("S") else None,
+                                    **placement)
                 fingerprint = sha256(json.dumps(audit, sort_keys=True).encode())
                 key = (current["seed"], current["task_id"])
                 reference = first_attempts.setdefault(key, {"condition": condition, "sha256": fingerprint})

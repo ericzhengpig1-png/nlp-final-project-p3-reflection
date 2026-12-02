@@ -57,7 +57,7 @@ def reflexion_assets(config):
 
 
 def run_task(game_file, condition, config, assets, model, record, reset_hashes,
-             reflection_instruction=None):
+             reflection_instruction=None, *, reflection_position="prefix"):
     if condition not in ("A", "B", "S1", "S2", "S3", "S4", "S5", "S1v2", "S1v3", "SLocal"):
         raise ValueError(f"Unknown condition: {condition}")
     if condition.startswith("S") != bool(reflection_instruction):
@@ -127,7 +127,8 @@ def run_task(game_file, condition, config, assets, model, record, reset_hashes,
             break
         if condition != "A" and attempt < config["max_attempts"]:
             scenario = str(history) + "\n\nSTATUS: FAIL\n\n#####"
-            prompt = reflection_prompt(reflection_query, scenario, memory[-3:], reflection_instruction)
+            prompt = reflection_prompt(reflection_query, scenario, memory[-3:], reflection_instruction,
+                                       position=reflection_position)
             reflection = model.generate(prompt,
                                         "reflection", start_seed + 999, **ctx)
             memory.append(reflection)

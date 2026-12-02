@@ -66,7 +66,7 @@ def merge_runs(paths, output):
     summary.update(status='complete', mode='merged-screening', conditions=conditions,
                    completed_units=len(ordered), expected_units=len(expected),
                    full_two_seed_screening=not experiment.SUPPLEMENTARY and tuple(conditions) == experiment.CONDITIONS,
-                   experiment_label='supplementary-development' if experiment.SUPPLEMENTARY else 'original-development',
+                   experiment_label=experiment.EXPERIMENT_LABEL,
                    all_cost_including_incomplete=costs,
                    note='Complete for the listed conditions only. Smoke and other candidates are excluded. '
                         'Allocation cost and failed runs must be reported separately from scheduler records.')

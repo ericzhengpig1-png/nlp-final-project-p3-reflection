@@ -19,6 +19,7 @@ from src.reflection.instructions import reflection_prompt
 
 
 R01 = os.getenv("P3_EXPERIMENT") == "r01"
+R02 = os.getenv("P3_EXPERIMENT") == "r02"
 CONDITIONS = ("A", "B", "S1v2") if R01 else ("A", "B", "S1", "S2", "S3", "S4", "S5")
 SUPPLEMENTARY = os.getenv("P3_EXPERIMENT") == "supplementary-4053"
 SEEDS = (4053,) if SUPPLEMENTARY else (4051, 4052)
@@ -26,7 +27,12 @@ TASK_COUNT = 20 if SUPPLEMENTARY else 10
 PROTOCOL_PATH = ROOT / ("experiments/supplementary_4053/protocol.json" if SUPPLEMENTARY else "configs/seven_arm.json")
 if R01:
     PROTOCOL_PATH = ROOT / "configs/r01.json"
+elif R02:
+    CONDITIONS = ("A", "B", "S1v3")
+    PROTOCOL_PATH = ROOT / "configs/r02.json"
 REGISTRY_PATH = ROOT / ("experiments/supplementary_4053/registry.json" if SUPPLEMENTARY else "configs/task_registry.json")
+EXPERIMENT_LABEL = ("original-development-r02-s1v3" if R02 else
+                    ("supplementary-development" if SUPPLEMENTARY else "original-development"))
 COST_KEYS = ("model_calls", "input_tokens", "output_tokens", "inference_seconds", "env_actions")
 AUDIT_FIELDS = {
     "reset": ("initial_state_sha256", "memory"),
@@ -49,6 +55,8 @@ def load_inputs():
     protocol = json.loads(PROTOCOL_PATH.read_bytes())
     if tuple(protocol["conditions"]) != CONDITIONS or tuple(protocol["seeds"]) != SEEDS:
         raise ValueError(f"Expected the frozen conditions and frozen seeds {SEEDS}")
+    if R02 and (protocol["conditions"]["A"] is not None or not all(protocol["conditions"][c] for c in CONDITIONS[1:])):
+        raise ValueError("R02 requires the original B and S1v3 instruction files, with no instruction for A")
     config = json.loads(read_frozen(ROOT / "configs/baseline.json", protocol["baseline_sha256"]))
     registry = json.loads(read_frozen(REGISTRY_PATH, protocol["registry_sha256"]))
     if (version("alfworld"), version("textworld")) != (config["alfworld"]["version"], config["alfworld"]["textworld"]):
@@ -56,6 +64,8 @@ def load_inputs():
     tasks = registry["development"]
     if len(tasks) != TASK_COUNT or len(set(tasks)) != TASK_COUNT or set(tasks) & set(registry["held_out"]):
         raise ValueError(f"Expected {TASK_COUNT} unique development tasks, disjoint from held_out")
+    if R02 and any(Path(task).parts[1:2] != ("valid_seen",) for task in tasks):
+        raise ValueError("R02 development tasks must use valid_seen")
     if SUPPLEMENTARY:
         selection = json.loads(read_frozen(ROOT / "experiments/supplementary_4053/selection.json", protocol["selection_sha256"]))
         original = json.loads((ROOT / "configs/task_registry.json").read_bytes())
@@ -87,7 +97,7 @@ def load_inputs():
 def make_schedule(tasks, seeds, conditions=CONDITIONS, task_offset=0):
     if not seeds or list(seeds) != [seed for seed in SEEDS if seed in seeds]:
         raise ValueError(f"Seeds must be a nonempty ordered subset of {SEEDS}")
-    if (R01 or SUPPLEMENTARY) and tuple(conditions) != CONDITIONS:
+    if (R01 or R02 or SUPPLEMENTARY) and tuple(conditions) != CONDITIONS:
         raise ValueError("This campaign requires all frozen conditions")
     if tuple(conditions) != tuple(c for c in CONDITIONS if c in conditions) or not {'A', 'B'} <= set(conditions):
         raise ValueError("Conditions must be an ordered unique subset including A and B")
@@ -169,7 +179,7 @@ def execute(run, server, seeds, inputs, smoke=False, task_index=None, conditions
         "run_id": run.name, "git_commit": git("rev-parse", "HEAD"),
         "git_dirty": bool(git("status", "--porcelain")), "protocol": protocol, "config": config,
         "protocol_sha256": sha256(PROTOCOL_PATH.read_text(encoding="utf-8").encode()),
-        "experiment_label": "supplementary-development" if SUPPLEMENTARY else "original-development",
+        "experiment_label": EXPERIMENT_LABEL,
         "instructions": instructions, "schedule": schedule,
         "game_sha256": {t: sha256(g.read_bytes()) for t, g in games.items()},
         "python": sys.version, "platform": platform.platform(), "hostname": platform.node(),
@@ -262,8 +272,8 @@ def main():
     parser.add_argument("--seeds", type=int, nargs="+", choices=SEEDS)
     parser.add_argument("--server", default="http://127.0.0.1:8080")
     args = parser.parse_args()
-    if R01 and (args.smoke or (not args.check_only and (args.task_index is None or not os.getenv("JH_JOBID")))):
-        parser.error("R01 requires a scheduled school GPU shard")
+    if (R01 or R02) and (args.smoke or (not args.check_only and (args.task_index is None or not os.getenv("JH_JOBID")))):
+        parser.error(f"R{'02' if R02 else '01'} requires a scheduled school GPU shard")
     if SUPPLEMENTARY and args.smoke:
         parser.error("Supplementary first shard is the running check; no separate smoke")
     args.seeds = args.seeds or ([4051] if args.smoke else list(SEEDS))

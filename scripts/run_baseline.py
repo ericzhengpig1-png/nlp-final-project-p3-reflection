@@ -58,7 +58,7 @@ def reflexion_assets(config):
 
 def run_task(game_file, condition, config, assets, model, record, reset_hashes,
              reflection_instruction=None):
-    if condition not in ("A", "B", "S1", "S2", "S3", "S4", "S5", "S1v2"):
+    if condition not in ("A", "B", "S1", "S2", "S3", "S4", "S5", "S1v2", "S1v3"):
         raise ValueError(f"Unknown condition: {condition}")
     if condition.startswith("S") != bool(reflection_instruction):
         raise ValueError("Only candidate conditions require a custom reflection instruction")

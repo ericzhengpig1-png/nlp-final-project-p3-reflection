@@ -1,0 +1,1 @@
+Write one short plan for the retry. Start with a concrete action that can advance the task. If an action has no effect, switch to a different useful action. Give only the plan.

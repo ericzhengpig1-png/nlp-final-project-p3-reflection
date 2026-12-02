@@ -3,6 +3,7 @@ import argparse
 import json
 import os
 import platform
+import re
 import signal
 import sys
 import time
@@ -20,6 +21,7 @@ from src.reflection.instructions import reflection_prompt
 
 R01 = os.getenv("P3_EXPERIMENT") == "r01"
 R02 = os.getenv("P3_EXPERIMENT") == "r02"
+LOCAL_ITER = os.getenv("P3_EXPERIMENT") == "local-iter"
 CONDITIONS = ("A", "B", "S1v2") if R01 else ("A", "B", "S1", "S2", "S3", "S4", "S5")
 SUPPLEMENTARY = os.getenv("P3_EXPERIMENT") == "supplementary-4053"
 SEEDS = (4053,) if SUPPLEMENTARY else (4051, 4052)
@@ -30,6 +32,9 @@ if R01:
 elif R02:
     CONDITIONS = ("A", "B", "S1v3")
     PROTOCOL_PATH = ROOT / "configs/r02.json"
+elif LOCAL_ITER:
+    CONDITIONS = ("A", "B", "SLocal")
+    PROTOCOL_PATH = ROOT / "configs/local-iter.json"
 REGISTRY_PATH = ROOT / ("experiments/supplementary_4053/registry.json" if SUPPLEMENTARY else "configs/task_registry.json")
 EXPERIMENT_LABEL = ("original-development-r02-s1v3" if R02 else
                     ("supplementary-development" if SUPPLEMENTARY else "original-development"))
@@ -55,8 +60,22 @@ def load_inputs():
     protocol = json.loads(PROTOCOL_PATH.read_bytes())
     if tuple(protocol["conditions"]) != CONDITIONS or tuple(protocol["seeds"]) != SEEDS:
         raise ValueError(f"Expected the frozen conditions and frozen seeds {SEEDS}")
-    if R02 and (protocol["conditions"]["A"] is not None or not all(protocol["conditions"][c] for c in CONDITIONS[1:])):
-        raise ValueError("R02 requires the original B and S1v3 instruction files, with no instruction for A")
+    if (R02 or LOCAL_ITER) and (protocol["conditions"]["A"] is not None or not all(protocol["conditions"][c] for c in CONDITIONS[1:])):
+        raise ValueError("The three-arm run requires B and a candidate instruction, with no instruction for A")
+    if LOCAL_ITER:
+        candidate = protocol["conditions"]["SLocal"]
+        if (not re.fullmatch(r"r0[345]-[a-z0-9][a-z0-9-]{0,71}", protocol["protocol"])
+                or protocol["hash_encoding"] != "UTF-8 text with LF newlines"
+                or protocol["baseline_sha256"] != "5edb6c26f616cec8a76586ced9a9b0681375101f86582de9bac619f1c251ef44"
+                or protocol["registry_sha256"] != "badfd3eaccf12cffaeb1d11769bd0f10e60b6c41789d24dd968c07f2d3667da2"
+                or protocol["conditions"]["B"] != {
+                    "file": "prompts/reflection_candidates/b_original_instruction.txt",
+                    "sha256": "056f6193227416b9ac188daf677b559e17dff5757af57236c968f4608f468723",
+                }
+                or not re.fullmatch(r"prompts/reflection_candidates/[a-z0-9_-]+\.txt", candidate["file"])
+                or not re.fullmatch(r"[0-9a-f]{64}", candidate["sha256"])
+                or candidate["sha256"] == protocol["conditions"]["B"]["sha256"]):
+            raise ValueError("Local iteration protocol changed a frozen control or has an invalid candidate")
     config = json.loads(read_frozen(ROOT / "configs/baseline.json", protocol["baseline_sha256"]))
     registry = json.loads(read_frozen(REGISTRY_PATH, protocol["registry_sha256"]))
     if (version("alfworld"), version("textworld")) != (config["alfworld"]["version"], config["alfworld"]["textworld"]):
@@ -64,7 +83,7 @@ def load_inputs():
     tasks = registry["development"]
     if len(tasks) != TASK_COUNT or len(set(tasks)) != TASK_COUNT or set(tasks) & set(registry["held_out"]):
         raise ValueError(f"Expected {TASK_COUNT} unique development tasks, disjoint from held_out")
-    if R02 and any(Path(task).parts[1:2] != ("valid_seen",) for task in tasks):
+    if (R02 or LOCAL_ITER) and any(Path(task).parts[1:2] != ("valid_seen",) for task in tasks):
         raise ValueError("R02 development tasks must use valid_seen")
     if SUPPLEMENTARY:
         selection = json.loads(read_frozen(ROOT / "experiments/supplementary_4053/selection.json", protocol["selection_sha256"]))
@@ -97,7 +116,7 @@ def load_inputs():
 def make_schedule(tasks, seeds, conditions=CONDITIONS, task_offset=0):
     if not seeds or list(seeds) != [seed for seed in SEEDS if seed in seeds]:
         raise ValueError(f"Seeds must be a nonempty ordered subset of {SEEDS}")
-    if (R01 or R02 or SUPPLEMENTARY) and tuple(conditions) != CONDITIONS:
+    if (R01 or R02 or SUPPLEMENTARY or LOCAL_ITER) and tuple(conditions) != CONDITIONS:
         raise ValueError("This campaign requires all frozen conditions")
     if tuple(conditions) != tuple(c for c in CONDITIONS if c in conditions) or not {'A', 'B'} <= set(conditions):
         raise ValueError("Conditions must be an ordered unique subset including A and B")
@@ -272,6 +291,8 @@ def main():
     parser.add_argument("--seeds", type=int, nargs="+", choices=SEEDS)
     parser.add_argument("--server", default="http://127.0.0.1:8080")
     args = parser.parse_args()
+    if LOCAL_ITER:
+        parser.error("Local iteration requires the Windows launcher and WSL preflight")
     if (R01 or R02) and (args.smoke or (not args.check_only and (args.task_index is None or not os.getenv("JH_JOBID")))):
         parser.error(f"R{'02' if R02 else '01'} requires a scheduled school GPU shard")
     if SUPPLEMENTARY and args.smoke:

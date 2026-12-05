@@ -1,5 +1,10 @@
 # P3｜从失败中学习
 
+## 最新实验代码与正式结果
+
+正式留出集的完整报告和图表见[结果报告](https://github.com/ericzhengpig1-png/nlp-final-project-p3-reflection/blob/feat/heldout-r04-local/docs/reports/heldout-r04-final.md)，运行入口与复现说明见[实验分支](https://github.com/ericzhengpig1-png/nlp-final-project-p3-reflection/tree/feat/heldout-r04-local)和[运行文档](https://github.com/ericzhengpig1-png/nlp-final-project-p3-reflection/blob/feat/heldout-r04-local/docs/experiments/heldout-local-r04.md)。完整改动见 [PR #1](https://github.com/ericzhengpig1-png/nlp-final-project-p3-reflection/pull/1)。代码和证据位于该分支，main 保留项目总入口。
+
+
 AIAA 4051 自然语言处理课程项目
 
 我们想知道：**智能体在 ALFWorld 做错一次之后，能不能利用文字反思，在下一次尝试里改变行动、少犯同样的错？**

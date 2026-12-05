@@ -2,6 +2,10 @@
 
 AIAA 4051 自然语言处理课程项目
 
+2026-12-06：正式留出评估与独立复算已完成 90/90，A=17/30；B=16/30；C=15/30。直接查看[完整结果与图表](docs/reports/heldout-r04-final.md)。已记录 55/90 超时中断、保留结果和补跑成本。
+
+2026-12-05：新增 [R04 本地正式留出评估](docs/experiments/heldout-local-r04.md)，使用原 30 道留出任务、种子 4051、A/B/C 共 90 单元。状态与证据见[本轮记录](docs/reports/heldout-r04-local-20261205.md)；进行中的快照不代表最终成绩。
+
 我们想知道：**智能体在 ALFWorld 做错一次之后，能不能利用文字反思，在下一次尝试里改变行动、少犯同样的错？**
 
 当前优先在学校 GPU 比较 **A/B/S1/S4**，S2/S3/S5 暂不提交：见[一期短作业运行流程](docs/experiments/school-phase1.md)。先做独立四组冒烟，成功后运行 20 个短批次，共 80 个正式单元，再自动校验合并。实际作业状态见 [AI_SYNC.md](AI_SYNC.md)。历史 M1 复现和结果见 [ALFWorld 与 A/B 基线](docs/experiments/baseline.md)。

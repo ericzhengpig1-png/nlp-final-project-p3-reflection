@@ -1,0 +1,540 @@
+{
+  "per_seed": {
+    "4051": {
+      "A": {
+        "completed_tasks": 30,
+        "expected_tasks": 30,
+        "first_successes": 12,
+        "first_success_rate": 0.4,
+        "total_successes": 17,
+        "cumulative_success_rate": 0.5666666666666667,
+        "initial_failures": 18,
+        "recovered": 5,
+        "recovery_rate": 0.2777777777777778,
+        "attempts": {
+          "json_2.1.1/valid_unseen/look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_and_place_simple-Vase-None-Safe-219/trial_T20190908_205246_776817": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_clean_then_place_in_recep-Knife-None-CounterTop-10/trial_T20190909_110347_624008": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_cool_then_place_in_recep-Tomato-None-Microwave-10/trial_T20190909_102710_795182": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Egg-None-GarbageCan-10/trial_T20190908_113610_425142": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_two_obj_and_place-SoapBar-None-Cabinet-424/trial_T20190909_081746_857594": [
+            false,
+            true
+          ],
+          "json_2.1.1/valid_unseen/look_at_obj_in_light-AlarmClock-None-DeskLamp-308/trial_T20190908_222917_366542": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_and_place_simple-SaltShaker-None-Drawer-10/trial_T20190909_021650_880235": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_clean_then_place_in_recep-Knife-None-CounterTop-10/trial_T20190909_110445_675754": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_cool_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_121710_650938": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Egg-None-GarbageCan-10/trial_T20190908_113432_673307": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_two_obj_and_place-SoapBar-None-GarbageCan-424/trial_T20190909_064053_839817": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/look_at_obj_in_light-CD-None-DeskLamp-308/trial_T20190908_142046_281296": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_and_place_simple-PepperShaker-None-Drawer-10/trial_T20190918_154326_823501": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_clean_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_032543_712058": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_cool_then_place_in_recep-Tomato-None-Microwave-10/trial_T20190909_102644_926781": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Cup-None-Cabinet-10/trial_T20190907_083346_800823": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_two_obj_and_place-SoapBar-None-GarbageCan-424/trial_T20190909_064309_357168": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020048_814402": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_and_place_simple-Vase-None-Safe-219/trial_T20190908_205221_748352": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_clean_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_032518_891433": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_cool_then_place_in_recep-Lettuce-None-CounterTop-10/trial_T20190909_174807_646433": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Apple-None-GarbageCan-10/trial_T20190908_145050_918567": [
+            false,
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_two_obj_and_place-PepperShaker-None-Drawer-10/trial_T20190912_221141_608117": [
+            false,
+            false,
+            true
+          ],
+          "json_2.1.1/valid_unseen/look_at_obj_in_light-Bowl-None-DeskLamp-308/trial_T20190907_133953_562557": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_and_place_simple-Mug-None-Desk-308/trial_T20190908_125200_737896": [
+            false,
+            false,
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_clean_then_place_in_recep-Cloth-None-CounterTop-424/trial_T20190908_114340_674467": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_cool_then_place_in_recep-Bread-None-CounterTop-10/trial_T20190908_091835_825830": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Tomato-None-GarbageCan-10/trial_T20190908_225359_617900": [
+            false,
+            false,
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_two_obj_and_place-CD-None-Safe-308/trial_T20190907_051013_060265": [
+            false,
+            false,
+            false
+          ]
+        },
+        "model_calls": 2111,
+        "input_tokens": 4363801,
+        "output_tokens": 26712,
+        "inference_seconds": 1243.0027519999999,
+        "env_actions": 1632
+      },
+      "B": {
+        "completed_tasks": 30,
+        "expected_tasks": 30,
+        "first_successes": 12,
+        "first_success_rate": 0.4,
+        "total_successes": 16,
+        "cumulative_success_rate": 0.5333333333333333,
+        "initial_failures": 18,
+        "recovered": 4,
+        "recovery_rate": 0.2222222222222222,
+        "attempts": {
+          "json_2.1.1/valid_unseen/look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_and_place_simple-Vase-None-Safe-219/trial_T20190908_205246_776817": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_clean_then_place_in_recep-Knife-None-CounterTop-10/trial_T20190909_110347_624008": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_cool_then_place_in_recep-Tomato-None-Microwave-10/trial_T20190909_102710_795182": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Egg-None-GarbageCan-10/trial_T20190908_113610_425142": [
+            false,
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_two_obj_and_place-SoapBar-None-Cabinet-424/trial_T20190909_081746_857594": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/look_at_obj_in_light-AlarmClock-None-DeskLamp-308/trial_T20190908_222917_366542": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_and_place_simple-SaltShaker-None-Drawer-10/trial_T20190909_021650_880235": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_clean_then_place_in_recep-Knife-None-CounterTop-10/trial_T20190909_110445_675754": [
+            false,
+            false,
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_cool_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_121710_650938": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Egg-None-GarbageCan-10/trial_T20190908_113432_673307": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_two_obj_and_place-SoapBar-None-GarbageCan-424/trial_T20190909_064053_839817": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/look_at_obj_in_light-CD-None-DeskLamp-308/trial_T20190908_142046_281296": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_and_place_simple-PepperShaker-None-Drawer-10/trial_T20190918_154326_823501": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_clean_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_032543_712058": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_cool_then_place_in_recep-Tomato-None-Microwave-10/trial_T20190909_102644_926781": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Cup-None-Cabinet-10/trial_T20190907_083346_800823": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_two_obj_and_place-SoapBar-None-GarbageCan-424/trial_T20190909_064309_357168": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020048_814402": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_and_place_simple-Vase-None-Safe-219/trial_T20190908_205221_748352": [
+            false,
+            false,
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_clean_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_032518_891433": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_cool_then_place_in_recep-Lettuce-None-CounterTop-10/trial_T20190909_174807_646433": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Apple-None-GarbageCan-10/trial_T20190908_145050_918567": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_two_obj_and_place-PepperShaker-None-Drawer-10/trial_T20190912_221141_608117": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/look_at_obj_in_light-Bowl-None-DeskLamp-308/trial_T20190907_133953_562557": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_and_place_simple-Mug-None-Desk-308/trial_T20190908_125200_737896": [
+            false,
+            false,
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_clean_then_place_in_recep-Cloth-None-CounterTop-424/trial_T20190908_114340_674467": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_cool_then_place_in_recep-Bread-None-CounterTop-10/trial_T20190908_091835_825830": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Tomato-None-GarbageCan-10/trial_T20190908_225359_617900": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_two_obj_and_place-CD-None-Safe-308/trial_T20190907_051013_060265": [
+            false,
+            false,
+            false
+          ]
+        },
+        "model_calls": 2141,
+        "input_tokens": 4994129,
+        "output_tokens": 39421,
+        "inference_seconds": 1441.0097380000004,
+        "env_actions": 1656
+      },
+      "C": {
+        "completed_tasks": 30,
+        "expected_tasks": 30,
+        "first_successes": 12,
+        "first_success_rate": 0.4,
+        "total_successes": 15,
+        "cumulative_success_rate": 0.5,
+        "initial_failures": 18,
+        "recovered": 3,
+        "recovery_rate": 0.16666666666666666,
+        "attempts": {
+          "json_2.1.1/valid_unseen/look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020029_636862": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_and_place_simple-Vase-None-Safe-219/trial_T20190908_205246_776817": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_clean_then_place_in_recep-Knife-None-CounterTop-10/trial_T20190909_110347_624008": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_cool_then_place_in_recep-Tomato-None-Microwave-10/trial_T20190909_102710_795182": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Egg-None-GarbageCan-10/trial_T20190908_113610_425142": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_two_obj_and_place-SoapBar-None-Cabinet-424/trial_T20190909_081746_857594": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/look_at_obj_in_light-AlarmClock-None-DeskLamp-308/trial_T20190908_222917_366542": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_and_place_simple-SaltShaker-None-Drawer-10/trial_T20190909_021650_880235": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_clean_then_place_in_recep-Knife-None-CounterTop-10/trial_T20190909_110445_675754": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_cool_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_121710_650938": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Egg-None-GarbageCan-10/trial_T20190908_113432_673307": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_two_obj_and_place-SoapBar-None-GarbageCan-424/trial_T20190909_064053_839817": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/look_at_obj_in_light-CD-None-DeskLamp-308/trial_T20190908_142046_281296": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_and_place_simple-PepperShaker-None-Drawer-10/trial_T20190918_154326_823501": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_clean_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_032543_712058": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_cool_then_place_in_recep-Tomato-None-Microwave-10/trial_T20190909_102644_926781": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Cup-None-Cabinet-10/trial_T20190907_083346_800823": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_two_obj_and_place-SoapBar-None-GarbageCan-424/trial_T20190909_064309_357168": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/look_at_obj_in_light-Book-None-DeskLamp-308/trial_T20190908_020048_814402": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_and_place_simple-Vase-None-Safe-219/trial_T20190908_205221_748352": [
+            false,
+            false,
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_clean_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_032518_891433": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_cool_then_place_in_recep-Lettuce-None-CounterTop-10/trial_T20190909_174807_646433": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Apple-None-GarbageCan-10/trial_T20190908_145050_918567": [
+            false,
+            false,
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_two_obj_and_place-PepperShaker-None-Drawer-10/trial_T20190912_221141_608117": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/look_at_obj_in_light-Bowl-None-DeskLamp-308/trial_T20190907_133953_562557": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_and_place_simple-Mug-None-Desk-308/trial_T20190908_125200_737896": [
+            false,
+            false,
+            false
+          ],
+          "json_2.1.1/valid_unseen/pick_clean_then_place_in_recep-Cloth-None-CounterTop-424/trial_T20190908_114340_674467": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_cool_then_place_in_recep-Bread-None-CounterTop-10/trial_T20190908_091835_825830": [
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_heat_then_place_in_recep-Tomato-None-GarbageCan-10/trial_T20190908_225359_617900": [
+            false,
+            false,
+            true
+          ],
+          "json_2.1.1/valid_unseen/pick_two_obj_and_place-CD-None-Safe-308/trial_T20190907_051013_060265": [
+            false,
+            false,
+            false
+          ]
+        },
+        "model_calls": 2111,
+        "input_tokens": 4821449,
+        "output_tokens": 35156,
+        "inference_seconds": 1373.794291,
+        "env_actions": 1650
+      }
+    }
+  },
+  "paired": {
+    "4051": {
+      "A": {
+        "A": {
+          "paired_tasks": 30,
+          "wins": 0,
+          "losses": 0,
+          "ties": 30,
+          "net_successes": 0
+        },
+        "B": {
+          "paired_tasks": 30,
+          "wins": 4,
+          "losses": 3,
+          "ties": 23,
+          "net_successes": 1
+        }
+      },
+      "B": {
+        "A": {
+          "paired_tasks": 30,
+          "wins": 3,
+          "losses": 4,
+          "ties": 23,
+          "net_successes": -1
+        },
+        "B": {
+          "paired_tasks": 30,
+          "wins": 0,
+          "losses": 0,
+          "ties": 30,
+          "net_successes": 0
+        }
+      },
+      "C": {
+        "A": {
+          "paired_tasks": 30,
+          "wins": 1,
+          "losses": 3,
+          "ties": 26,
+          "net_successes": -2
+        },
+        "B": {
+          "paired_tasks": 30,
+          "wins": 2,
+          "losses": 3,
+          "ties": 25,
+          "net_successes": -1
+        }
+      }
+    }
+  },
+  "mean_over_requested_seeds": {
+    "A": {
+      "cumulative_success_rate": 0.5666666666666667,
+      "net_successes_vs_A": 0.0,
+      "net_successes_vs_B": 1.0
+    },
+    "B": {
+      "cumulative_success_rate": 0.5333333333333333,
+      "net_successes_vs_A": -1.0,
+      "net_successes_vs_B": 0.0
+    },
+    "C": {
+      "cumulative_success_rate": 0.5,
+      "net_successes_vs_A": -2.0,
+      "net_successes_vs_B": -1.0
+    }
+  },
+  "unique_tasks": 30,
+  "note": "Repeated seeds are not independent tasks; partial rates use completed tasks only.",
+  "status": "complete",
+  "error": null,
+  "mode": "held_out",
+  "seed": 4051,
+  "conditions": [
+    "A",
+    "B",
+    "C"
+  ],
+  "completed_units": 90,
+  "expected_units": 90,
+  "all_cost_including_incomplete": {
+    "model_calls": 6363,
+    "input_tokens": 14179379,
+    "output_tokens": 101289,
+    "inference_seconds": 4057.8067810000034,
+    "env_actions": 4938
+  },
+  "recovery": {
+    "previous_run": "heldout-r04-local-20261205-170504",
+    "previous_status": "failed",
+    "previous_error": "TimeoutError: timed out",
+    "retained_units": 55,
+    "previous_wall_seconds": 3288.500863582,
+    "previous_incomplete_cost": {
+      "model_calls": 55,
+      "input_tokens": 103906,
+      "output_tokens": 717,
+      "inference_seconds": 31.730481999997664,
+      "env_actions": 51
+    }
+  },
+  "wall_seconds": 4886.181251851,
+  "active_unit": null
+}

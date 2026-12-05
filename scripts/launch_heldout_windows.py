@@ -5,6 +5,8 @@ import socket
 import subprocess
 import time
 import urllib.request
+import argparse
+import ctypes
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -27,6 +29,9 @@ def linux_path(path):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--resume-from', type=Path)
+    args = parser.parse_args()
     cfg = json.loads((ROOT/'configs/baseline.json').read_bytes())['model']
     runtime = ROOT/'models/llama-win'
     binary = runtime/'llama-server.exe'
@@ -40,7 +45,7 @@ def main():
                   if 'NVIDIA GeForce RTX 4060 Laptop GPU' in line)
     version = read(str(binary),'--version')
     if 'build 12244, commit d5bbcd1f3' not in version: raise ValueError('Wrong runtime build')
-    stamp = 'r04-local-20261205-' + datetime.now().strftime('%H%M%S')
+    stamp = 'r04-local-' + datetime.now().strftime('%Y%m%d-%H%M%S')
     control = ROOT/'logs'/('launcher-'+stamp)
     control.mkdir(parents=True,exist_ok=False)
     with socket.socket() as s:
@@ -64,6 +69,7 @@ def main():
     server=None
     state='failed'
     started=time.monotonic()
+    ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)
     try:
         with (control/'server.log').open('wb',buffering=0) as log:
             server=subprocess.Popen(command,cwd=runtime,stdin=subprocess.DEVNULL,
@@ -91,6 +97,7 @@ def main():
                         linux_path(ROOT/'scripts/run_heldout.py'),'--server',base,
                         '--run-id',run_id,'--runtime-manifest',linux_path(manifest)]
                 if pilot: worker.append('--pilot')
+                elif args.resume_from: worker += ['--resume-from', linux_path(args.resume_from)]
                 with (control/('pilot.log' if pilot else 'heldout.log')).open('wb',buffering=0) as output:
                     result=subprocess.run(worker,stdin=subprocess.DEVNULL,stdout=output,
                                           stderr=subprocess.STDOUT,creationflags=HIDDEN)
@@ -102,6 +109,7 @@ def main():
                 print(f'{run_id}: complete ({expected} units)',flush=True)
             state='complete'
     finally:
+        ctypes.windll.kernel32.SetThreadExecutionState(0x80000000)
         if server and server.poll() is None:
             server.terminate()
             try: server.wait(timeout=10)

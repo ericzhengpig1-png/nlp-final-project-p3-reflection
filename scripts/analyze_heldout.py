@@ -70,6 +70,7 @@ def analyze(run):
     final={'status':'verified_complete','run_id':run.name,'seed':manifest['seed'],'tasks':tasks,
            'conditions':result,'pairwise':summary['paired'][str(manifest['seed'])],
            'formal_wall_seconds':summary['wall_seconds'],'event_counts':dict(events),
+           'recovery':manifest.get('recovery'),
            'candidate':'R04, unchanged instruction immediately before New plan cue',
            'hardware':manifest['runtime']['gpu'].strip(),
            'note':'One fixed seed; descriptive paired results on 30 held-out tasks. Backend inference time is not GPU kernel time.'}
@@ -84,6 +85,9 @@ def analyze(run):
            'Backend inference seconds include prompt processing and generation. They are distinct from service wall time or GPU kernel time.',
            'All prompts, model configuration, task IDs and source hashes are stored in manifest.json.',
            'No prompt or task changes were made in response to held-out outcomes.']
+    if manifest.get('recovery'):
+        text+=['', 'TECHNICAL RECOVERY', json.dumps(manifest['recovery'],indent=2),
+               'The 90-unit table contains valid completed units only. The interrupted unit was restarted from its original state; its wasted cost is separately preserved above.']
     (out/'RESULTS.txt').write_text('\n'.join(text)+'\n',encoding='utf-8')
     with zipfile.ZipFile(out/'heldout_summary_package.zip','w',zipfile.ZIP_DEFLATED) as z:
         for p in out.iterdir():

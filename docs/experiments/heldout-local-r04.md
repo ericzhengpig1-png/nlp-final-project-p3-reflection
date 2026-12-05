@@ -81,3 +81,13 @@ python scripts/analyze_heldout.py logs/<heldout-run-id>
 分析脚本需要 `matplotlib`、`numpy`，它们用于画图，不属于推理设置。它先独立核对完整覆盖、首轮一致性、状态重置、记忆传递、动作上限和成本，再导出 CSV、JSON、PNG、可编辑 SVG 和矢量 PDF。部分结果会被拒绝作为正式完整报告。
 
 恢复率分母为各组实际首次失败数；不将三次尝试当作三道独立任务。`inference_seconds` 是后端 prompt 与 generation 时间之和，不能与 GPU 内核时间、完整服务墙钟或学校分配时长混用。没有依据汇总成功数补造显著性或置信区间。
+
+## 技术中断后的恢复
+
+若运行因服务超时退出，保留原日志并在同一设备恢复：
+
+```powershell
+python scripts/launch_heldout_windows.py --resume-from logs/<failed-heldout-run-id>
+```
+
+恢复前核对原任务、种子、配置、C 内容与位置、游戏文件、底层 agent 源码、GPU 和运行库哈希。已完成单元原样保留，只从初始状态重新执行未完成单元。新单元的首次尝试继续与保留结果核对；技术失败成本单独记入 `recovery.previous_incomplete_cost`，不计为一个有效任务结果。超时未返回部分的 token 与推理时间可能缺失，明确标为记录下界。启动器运行期间阻止系统自动休眠，不更改模型推理参数。

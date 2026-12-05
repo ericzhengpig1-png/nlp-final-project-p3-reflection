@@ -1,0 +1,4 @@
+condition,tasks,first_successes,successes_by_attempt_3,initially_failed,recovered,first_success_rate,success_rate_by_attempt_3,recovery_rate,model_calls,input_tokens,output_tokens,backend_inference_seconds
+A,30,12,17,18,5,0.4,0.5666666666666667,0.2777777777777778,2111,4363801,26712,1243.0027519999999
+B,30,12,16,18,4,0.4,0.5333333333333333,0.2222222222222222,2141,4994129,39421,1441.0097380000004
+C,30,12,15,18,3,0.4,0.5,0.16666666666666666,2111,4821449,35156,1373.794291

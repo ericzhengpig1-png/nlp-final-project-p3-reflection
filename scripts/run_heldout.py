@@ -69,6 +69,30 @@ def prepare(pilot=False):
 
 def execute(args):
     config, assets, games, frozen = prepare(args.pilot)
+    resumed = []
+    recovery = None
+    if args.resume_from:
+        if args.pilot:
+            raise ValueError('A development pilot cannot resume a held-out run')
+        old = json.loads((args.resume_from / 'manifest.json').read_bytes())
+        old_summary = json.loads((args.resume_from / 'summary.json').read_bytes())
+        for key in ('task_ids', 'seed', 'config', 'candidate', 'candidate_position', 'game_sha256'):
+            if old[key] != frozen[key]:
+                raise ValueError(f'Recovery changed frozen input: {key}')
+        for path, expected in old['source_sha256'].items():
+            if path.startswith('src/') or path == 'scripts/run_baseline.py':
+                if sha256((ROOT / path).read_bytes()) != expected:
+                    raise ValueError(f'Recovery changed the agent: {path}')
+        resumed = [json.loads(line) for line in (args.resume_from / 'task_results.jsonl').read_text(encoding='utf-8').splitlines()]
+        if len(resumed) != old_summary['completed_units'] or old_summary['status'] not in ('failed', 'interrupted'):
+            raise ValueError('Resume requires an intact incomplete run')
+        if len({(r['task_id'], r['condition']) for r in resumed}) != len(resumed):
+            raise ValueError('Duplicate completed recovery units')
+        previous_cost = {k: sum(r['cost'][k] for r in resumed) for k in COST_KEYS}
+        recovery = {'previous_run': args.resume_from.name, 'previous_status': old_summary['status'],
+                    'previous_error': old_summary['error'], 'retained_units': len(resumed),
+                    'previous_wall_seconds': old_summary['wall_seconds'],
+                    'previous_incomplete_cost': {k: old_summary['all_cost_including_incomplete'][k]-previous_cost[k] for k in COST_KEYS}}
     if args.check_only:
         print(json.dumps({'check': 'passed', 'mode': frozen['mode'], 'tasks': len(games),
                           'units': len(games)*3, 'seed': SEED, 'model_requests': 0}))
@@ -76,24 +100,42 @@ def execute(args):
     run = ROOT / 'logs' / args.run_id
     run.mkdir(parents=True, exist_ok=False)
     # This manifest is persisted before any model request or held-out outcome.
-    manifest = {**frozen, 'frozen_utc': datetime.now(timezone.utc).isoformat(),
+    manifest = {**frozen, 'recovery': recovery, 'frozen_utc': datetime.now(timezone.utc).isoformat(),
                 'python': sys.version, 'platform': platform.platform(),
                 'alfworld': version('alfworld'), 'textworld': version('textworld'),
                 'runtime': json.loads(args.runtime_manifest.read_bytes()), 'server': args.server}
+    if recovery:
+        for key in ('device', 'weights_sha256', 'runtime_files', 'gpu'):
+            if old['runtime'][key] != manifest['runtime'][key]:
+                raise ValueError(f'Recovery changed runtime: {key}')
     write_json(run / 'manifest.json', manifest)
     schedule = []
     for i, task in enumerate(games):
         order = CONDITIONS[i % 3:] + CONDITIONS[:i % 3]
         schedule.extend(dict(seed=SEED, task_id=task, condition=c) for c in order)
     write_json(run / 'schedule.json', schedule)
-    results, resets, first_attempts = [], {}, {}
+    results, resets, first_attempts = list(resumed), {}, {}
+    retained = {(r['task_id'], r['condition']) for r in resumed}
+    for row in resumed:
+        ref = first_attempts.setdefault(row['task_id'], row['first_attempt_sha256'])
+        if ref != row['first_attempt_sha256'] or not row['first_attempt_matches']:
+            raise ValueError('Retained first-attempt mismatch')
     current, audit = {}, []
     cost = dict.fromkeys(COST_KEYS, 0)
-    all_cost = dict.fromkeys(COST_KEYS, 0)
+    all_cost = {k: sum(r['cost'][k] for r in resumed) for k in COST_KEYS}
     status, error = 'running', None
     started = time.monotonic()
     with (run / 'trace.jsonl').open('x', encoding='utf-8', buffering=1) as trace, \
          (run / 'task_results.jsonl').open('x', encoding='utf-8', buffering=1) as output:
+        if recovery:
+            for line in (args.resume_from / 'trace.jsonl').open(encoding='utf-8'):
+                event = json.loads(line)
+                if (event.get('task_id'), event.get('condition')) in retained:
+                    trace.write(line)
+                    if event['event'] == 'reset':
+                        resets[games[event['task_id']]] = event['initial_state_sha256']
+            for row in resumed:
+                output.write(json.dumps(row, ensure_ascii=False) + '\n')
         def record(event, **fields):
             trace.write(json.dumps({'event': event, **current, **fields}, ensure_ascii=False) + '\n')
             if event == 'model_request':
@@ -115,7 +157,8 @@ def execute(args):
                            seed=SEED, conditions=CONDITIONS,
                            completed_units=len(results), expected_units=len(schedule),
                            all_cost_including_incomplete=all_cost,
-                           wall_seconds=time.monotonic()-started,
+                           recovery=recovery,
+                           wall_seconds=time.monotonic()-started+(recovery['previous_wall_seconds'] if recovery else 0),
                            active_unit=current if status != 'complete' else None)
             if status != 'complete': summary['mean_over_requested_seeds'] = None
             write_json(run / 'summary.json', summary)
@@ -124,6 +167,8 @@ def execute(args):
             persist()
             model = LlamaServer(args.server, config['model'], record)
             for current in schedule:
+                if (current['task_id'], current['condition']) in retained:
+                    continue
                 audit = []
                 cost = dict.fromkeys(COST_KEYS, 0)
                 c = current['condition']
@@ -158,6 +203,7 @@ def main():
     parser.add_argument('--run-id')
     parser.add_argument('--server', default='http://127.0.0.1:18081')
     parser.add_argument('--runtime-manifest', type=Path)
+    parser.add_argument('--resume-from', type=Path, help='Retain completed units of an unchanged failed held-out run')
     args = parser.parse_args()
     if not args.check_only:
         if not args.run_id or not args.run_id.replace('-', '').replace('_', '').isascii() or \

@@ -1,0 +1,32 @@
+FORMAL HELD-OUT EVALUATION
+
+Run: heldout-r04-local-20261206-000219
+Seed: 4051
+30 registered valid_unseen tasks; A/B/C; R04 frozen before evaluation.
+All 90 units complete. First attempts match across conditions for each task.
+
+A: first attempt 12/30; by attempt 3 17/30; recovery 5/18; calls 2111; input/output tokens 4363801/26712; backend seconds 1243.00.
+B: first attempt 12/30; by attempt 3 16/30; recovery 4/18; calls 2141; input/output tokens 4994129/39421; backend seconds 1441.01.
+C: first attempt 12/30; by attempt 3 15/30; recovery 3/18; calls 2111; input/output tokens 4821449/35156; backend seconds 1373.79.
+
+Formal wall time: 81.44 minutes.
+Backend inference seconds include prompt processing and generation. They are distinct from service wall time or GPU kernel time.
+All prompts, model configuration, task IDs and source hashes are stored in manifest.json.
+No prompt or task changes were made in response to held-out outcomes.
+
+TECHNICAL RECOVERY
+{
+  "previous_run": "heldout-r04-local-20261205-170504",
+  "previous_status": "failed",
+  "previous_error": "TimeoutError: timed out",
+  "retained_units": 55,
+  "previous_wall_seconds": 3288.500863582,
+  "previous_incomplete_cost": {
+    "model_calls": 55,
+    "input_tokens": 103906,
+    "output_tokens": 717,
+    "inference_seconds": 31.730481999997664,
+    "env_actions": 51
+  }
+}
+The 90-unit table contains valid completed units only. The interrupted unit was restarted from its original state; its wasted cost is separately preserved above.

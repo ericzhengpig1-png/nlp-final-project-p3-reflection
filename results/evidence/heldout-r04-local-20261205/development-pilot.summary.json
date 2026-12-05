@@ -1,0 +1,164 @@
+{
+  "per_seed": {
+    "4051": {
+      "A": {
+        "completed_tasks": 1,
+        "expected_tasks": 1,
+        "first_successes": 0,
+        "first_success_rate": 0.0,
+        "total_successes": 0,
+        "cumulative_success_rate": 0.0,
+        "initial_failures": 1,
+        "recovered": 0,
+        "recovery_rate": 0.0,
+        "attempts": {
+          "json_2.1.1/valid_seen/pick_and_place_simple-Book-None-SideTable-329/trial_T20190908_050633_745514": [
+            false,
+            false,
+            false
+          ]
+        },
+        "model_calls": 124,
+        "input_tokens": 211868,
+        "output_tokens": 1612,
+        "inference_seconds": 98.93286000000008,
+        "env_actions": 90
+      },
+      "B": {
+        "completed_tasks": 1,
+        "expected_tasks": 1,
+        "first_successes": 0,
+        "first_success_rate": 0.0,
+        "total_successes": 1,
+        "cumulative_success_rate": 1.0,
+        "initial_failures": 1,
+        "recovered": 1,
+        "recovery_rate": 1.0,
+        "attempts": {
+          "json_2.1.1/valid_seen/pick_and_place_simple-Book-None-SideTable-329/trial_T20190908_050633_745514": [
+            false,
+            true
+          ]
+        },
+        "model_calls": 53,
+        "input_tokens": 90681,
+        "output_tokens": 926,
+        "inference_seconds": 40.81975900000001,
+        "env_actions": 38
+      },
+      "C": {
+        "completed_tasks": 1,
+        "expected_tasks": 1,
+        "first_successes": 0,
+        "first_success_rate": 0.0,
+        "total_successes": 1,
+        "cumulative_success_rate": 1.0,
+        "initial_failures": 1,
+        "recovered": 1,
+        "recovery_rate": 1.0,
+        "attempts": {
+          "json_2.1.1/valid_seen/pick_and_place_simple-Book-None-SideTable-329/trial_T20190908_050633_745514": [
+            false,
+            true
+          ]
+        },
+        "model_calls": 70,
+        "input_tokens": 122380,
+        "output_tokens": 1053,
+        "inference_seconds": 48.255835000000005,
+        "env_actions": 52
+      }
+    }
+  },
+  "paired": {
+    "4051": {
+      "A": {
+        "A": {
+          "paired_tasks": 1,
+          "wins": 0,
+          "losses": 0,
+          "ties": 1,
+          "net_successes": 0
+        },
+        "B": {
+          "paired_tasks": 1,
+          "wins": 0,
+          "losses": 1,
+          "ties": 0,
+          "net_successes": -1
+        }
+      },
+      "B": {
+        "A": {
+          "paired_tasks": 1,
+          "wins": 1,
+          "losses": 0,
+          "ties": 0,
+          "net_successes": 1
+        },
+        "B": {
+          "paired_tasks": 1,
+          "wins": 0,
+          "losses": 0,
+          "ties": 1,
+          "net_successes": 0
+        }
+      },
+      "C": {
+        "A": {
+          "paired_tasks": 1,
+          "wins": 1,
+          "losses": 0,
+          "ties": 0,
+          "net_successes": 1
+        },
+        "B": {
+          "paired_tasks": 1,
+          "wins": 0,
+          "losses": 0,
+          "ties": 1,
+          "net_successes": 0
+        }
+      }
+    }
+  },
+  "mean_over_requested_seeds": {
+    "A": {
+      "cumulative_success_rate": 0.0,
+      "net_successes_vs_A": 0.0,
+      "net_successes_vs_B": -1.0
+    },
+    "B": {
+      "cumulative_success_rate": 1.0,
+      "net_successes_vs_A": 1.0,
+      "net_successes_vs_B": 0.0
+    },
+    "C": {
+      "cumulative_success_rate": 1.0,
+      "net_successes_vs_A": 1.0,
+      "net_successes_vs_B": 0.0
+    }
+  },
+  "unique_tasks": 1,
+  "note": "Repeated seeds are not independent tasks; partial rates use completed tasks only.",
+  "status": "complete",
+  "error": null,
+  "mode": "development_pilot",
+  "seed": 4051,
+  "conditions": [
+    "A",
+    "B",
+    "C"
+  ],
+  "completed_units": 3,
+  "expected_units": 3,
+  "all_cost_including_incomplete": {
+    "model_calls": 247,
+    "input_tokens": 424929,
+    "output_tokens": 3591,
+    "inference_seconds": 188.00845400000006,
+    "env_actions": 180
+  },
+  "wall_seconds": 203.55260035500004,
+  "active_unit": null
+}

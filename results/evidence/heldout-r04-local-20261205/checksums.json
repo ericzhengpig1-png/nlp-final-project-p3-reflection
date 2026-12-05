@@ -1,0 +1,11 @@
+{
+  "development-pilot.summary.json": "c62956466b5f7f2f7236496713c38feaefc2b1bacd7ecbdc98868ffb3ab5d624",
+  "environment-freeze.txt": "a88ba4e892a896ed84f2cf2ea321da85ddf21bce148c893fea5cbc8c27a91e15",
+  "executed-source.snapshot.zip": "7567698daa7006c09e8bd7ba0c0d42b0fdc719779d6e1fe0377ece0132fdee59",
+  "manifest.snapshot.json": "ce0a31fa4db11a1b7be6d06ec9e142ca249e235438855e7af3010852d8d32332",
+  "schedule.json": "c62b6244e888882f70a6e009c4283830e54cb40cfd7a837b657e38b3ed1d5a5e",
+  "snapshot.json": "046fd8895f96955b36bd1f1e6f69cd4797447fa7ba9baf3fb1e83b1d18fb862a",
+  "summary.snapshot.json": "626f1a3396db084d483328bb6b7d6c965091599782df58600a747d0f13607146",
+  "task_results.snapshot.jsonl": "ba3ae15d77cdff8765a2f1b44fe781582496cea172eecf45eabed09d08e7d974",
+  "trace.snapshot.jsonl.gz": "981c957b2b3de8638a3b9da47f7144416ea02761beb23a56d0eecfa4cc16e5d3"
+}

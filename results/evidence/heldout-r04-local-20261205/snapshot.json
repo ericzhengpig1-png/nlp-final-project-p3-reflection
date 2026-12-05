@@ -1,0 +1,18 @@
+{
+  "snapshot_utc": "2026-12-05T10:51:16.795641+00:00",
+  "run_id": "heldout-r04-local-20261205-170504",
+  "status_at_snapshot": "running",
+  "completed_units_at_snapshot": 24,
+  "expected_units": 90,
+  "task_rows": 24,
+  "trace_events": 5586,
+  "rows_per_condition": {
+    "A": 8,
+    "B": 8,
+    "C": 8
+  },
+  "first_attempt_audits_passed": true,
+  "snapshot_trace_costs_match_rows": true,
+  "development_pilot_complete": true,
+  "interpretation": "In-progress checkpoint, not a final 30-task evaluation. Conditions may have different completed denominators. No final claim or held-out plot is published."
+}

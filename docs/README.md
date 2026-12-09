@@ -7,6 +7,7 @@
 | 完整留出结果 | [R04 90/90 结果与图表](reports/heldout-r04-final.md) | 完整成绩、配对得失、成本、中断恢复及原始证据 |
 | 正式留出评估 | [R04 本地运行流程](experiments/heldout-local-r04.md) | 固定 30 题、A/B/C、主种子 4051 的执行与完整性核验 |
 | 留出运行记录 | [2026-12-05 状态与证据](reports/heldout-r04-local-20261205.md) | 本机环境、无模型检查、开发题检查及带时间戳的运行快照 |
+| 开发进展 | [3 December 2026 development progress report](reports/p3-progress-2026-12-01/P3-progress-report.md) | 2026-12-01 历史复审，2026-12-03 更新已完成的本地开发运行 |
 | 宏观计划 | [planning/plan.md](planning/plan.md) | 2026-11-23 研究与执行计划：问题、假设、最小实验、阶段验收、预算与报告 |
 | 历史计划 | [重写前计划](planning/plan-before-rewrite-2026-11-23.md) | 保留上一版全文，追溯已确认的课程范围与协作约定 |
 | 研究报告 | [R00 十题基线复核](reports/R00-baseline.md) | 每步报告的实例，含逐题配对图和原始证据 |
